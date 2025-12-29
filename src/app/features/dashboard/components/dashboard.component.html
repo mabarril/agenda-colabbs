@@ -1,0 +1,101 @@
+<div class="animate-in fade-in duration-700">
+  <div class="mb-12">
+    <h1 class="text-4xl font-black tracking-tight text-white mb-2">Dashboard</h1>
+    <p class="text-slate-400">Acompanhe as métricas e a saúde dos seus eventos em tempo real.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+    <!-- Metric: Capacidade Média -->
+    <div
+      class="group relative bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50 hover:border-indigo-500/50 rounded-3xl p-8 transition-all duration-300 shadow-xl hover:shadow-indigo-500/10">
+      <div
+        class="bg-indigo-500/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+        <lucide-angular [img]="Users" class="w-6 h-6"></lucide-angular>
+      </div>
+      <h3 class="text-slate-400 text-sm font-semibold uppercase tracking-wider mb-2">Capacidade Média</h3>
+      <div class="flex items-baseline gap-2">
+        <span class="text-4xl font-black text-white leading-none">{{ taxaOcupacaoMedia() | number:'1.0-1' }}</span>
+        <span class="text-slate-500 font-medium">participantes</span>
+      </div>
+    </div>
+
+    <!-- Metric: Total de Eventos -->
+    <div
+      class="group relative bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50 hover:border-emerald-500/50 rounded-3xl p-8 transition-all duration-300 shadow-xl hover:shadow-emerald-500/10">
+      <div
+        class="bg-emerald-500/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+        <lucide-angular [img]="List" class="w-6 h-6"></lucide-angular>
+      </div>
+      <h3 class="text-slate-400 text-sm font-semibold uppercase tracking-wider mb-2">Total de Eventos</h3>
+      <div class="flex items-baseline gap-2">
+        <span class="text-4xl font-black text-white leading-none">{{ eventos().length }}</span>
+        <span class="text-slate-500 font-medium">registrados</span>
+      </div>
+    </div>
+
+    <!-- Metric: Distribuição -->
+    <div
+      class="group relative bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50 hover:border-purple-500/50 rounded-3xl p-8 transition-all duration-300 shadow-xl hover:shadow-purple-500/10 lg:col-span-1 md:col-span-2">
+      <div
+        class="bg-purple-500/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-all">
+        <lucide-angular [img]="Sparkles" class="w-6 h-6"></lucide-angular>
+      </div>
+      <h3 class="text-slate-400 text-sm font-semibold uppercase tracking-wider mb-4">Modalidades</h3>
+      <div class="space-y-3">
+        <div *ngFor="let item of distribuicaoModalidade() | keyvalue"
+          class="flex items-center justify-between group/item">
+          <span class="text-slate-300 font-medium">{{ getModalidadeNome($any(item.key)) }}</span>
+          <div class="flex items-center gap-2">
+            <span class="h-1.5 w-12 bg-slate-700 rounded-full overflow-hidden">
+              <span class="block h-full bg-purple-500" [style.width.%]="100"></span>
+            </span>
+            <span class="text-white font-bold">{{ item.value }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Events Table -->
+  <div class="bg-slate-800/40 border border-slate-700/50 rounded-3xl overflow-hidden backdrop-blur-sm">
+    <div class="p-8 border-b border-slate-700/50 flex items-center justify-between">
+      <h3 class="text-xl font-bold text-white flex items-center gap-3">
+        <lucide-angular [img]="Timer" class="w-5 h-5 text-indigo-400"></lucide-angular>
+        Eventos Recentes
+      </h3>
+      <button class="text-indigo-400 text-sm font-semibold hover:text-indigo-300 transition-colors">Ver todos</button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="bg-slate-900/50">
+            <th class="px-8 py-4 text-slate-400 font-semibold text-xs uppercase tracking-wider">Nome do Evento</th>
+            <th class="px-8 py-4 text-slate-400 font-semibold text-xs uppercase tracking-wider">Modalidade</th>
+            <th class="px-8 py-4 text-slate-400 font-semibold text-xs uppercase tracking-wider text-right">Capacidade
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-700/30">
+          <tr *ngFor="let evento of eventos()" class="hover:bg-slate-700/20 transition-colors group">
+            <td class="px-8 py-6">
+              <span class="text-white font-bold group-hover:text-indigo-400 transition-colors">{{ evento.nomeEvento
+                }}</span>
+            </td>
+            <td class="px-8 py-6">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold" [ngClass]="{
+                  'bg-emerald-500/10 text-emerald-400': evento.codigoTipoModalidadeEvento === 1,
+                  'bg-blue-500/10 text-blue-400': evento.codigoTipoModalidadeEvento === 2,
+                  'bg-purple-500/10 text-purple-400': evento.codigoTipoModalidadeEvento === 3
+                }">
+                {{ getModalidadeNome(evento.codigoTipoModalidadeEvento) }}
+              </span>
+            </td>
+            <td class="px-8 py-6 text-right font-mono text-slate-400">
+              {{ evento.quantidadeMaximaParticipantesEvento }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="event-list-container">
+    <div class="header-actions">
+        <h1>Meus Eventos</h1>
+        <a routerLink="/eventos/novo" class="btn-primary">Novo Evento</a>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome do Evento</th>
+                    <th>Data de Início</th>
+                    <th>Modalidade</th>
+                    <th>Estado</th>
+                    <th>Participantes</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let evento of eventos()">
+                    <td>{{ evento.numeroEvento }}</td>
+                    <td><strong>{{ evento.nomeEvento }}</strong></td>
+                    <td>{{ evento.dataInicioEvento | date:'dd/MM/yyyy HH:mm' }}</td>
+                    <td>
+                        <span class="badge modality-{{ evento.codigoTipoModalidadeEvento }}">
+                            {{ getModalidadeNome(evento.codigoTipoModalidadeEvento) }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge state-{{ evento.codigoTipoEstadoEvento }}">
+                            {{ getEstadoNome(evento.codigoTipoEstadoEvento) }}
+                        </span>
+                    </td>
+                    <td>{{ evento.quantidadeMaximaParticipantesEvento }}</td>
+                    <td class="actions">
+                        <button class="btn-icon" title="Editar" [routerLink]="['/eventos/editar', evento.numeroEvento]">
+                            ✏️
+                        </button>
+                        <button class="btn-icon delete" title="Excluir" (click)="excluirEvento(evento.numeroEvento)">
+                            🗑️
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="eventos().length === 0">
+                    <td colspan="7" class="empty-message">Nenhum evento encontrado.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

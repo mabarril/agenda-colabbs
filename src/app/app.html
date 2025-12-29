@@ -1,0 +1,55 @@
+<div class="min-h-screen bg-slate-900 text-slate-200 font-sans selection:bg-indigo-500/30">
+  <!-- Background Decor -->
+  <div
+    class="fixed top-[-20%] left-[-10%] w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none z-0">
+  </div>
+  <div
+    class="fixed bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-emerald-600/5 rounded-full blur-[120px] pointer-events-none z-0">
+  </div>
+
+  <div class="relative z-10 flex flex-col min-h-screen">
+    <!-- Premium Header -->
+    <header class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="bg-indigo-600 p-2 rounded-xl shadow-lg shadow-indigo-500/20">
+            <lucide-angular [img]="LayoutGrid" class="w-6 h-6 text-white"></lucide-angular>
+          </div>
+          <span class="text-2xl font-black tracking-tighter text-white">
+            co.<span class="text-indigo-500">labbs</span> <span
+              class="text-slate-500 font-light truncate max-w-[100px] md:max-w-none ml-1">| Agenda</span>
+          </span>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-8">
+          <a routerLink="/dashboard" routerLinkActive="text-indigo-400" [routerLinkActiveOptions]="{exact: true}"
+            class="text-sm font-semibold hover:text-white transition-colors">Dashboard</a>
+          <a routerLink="/eventos" routerLinkActive="text-indigo-400"
+            class="text-sm font-semibold hover:text-white transition-colors">Meus Eventos</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <!-- Add any user profile or settings icon here if needed -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl mx-auto px-6 py-12 w-full">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-800/50 mt-12">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col items-center gap-4">
+        <div class="flex items-center gap-2">
+          <img src="assets/logo_colabbs.png" alt="co.labbs logo"
+            class="h-6 opacity-50 grayscale hover:grayscale-0 transition-all" />
+        </div>
+        <p class="text-slate-500 text-sm font-medium">
+          © 2025 co.labbs • Agenda de Eventos • v{{ version }}
+        </p>
+      </div>
+    </footer>
+  </div>
+</div>

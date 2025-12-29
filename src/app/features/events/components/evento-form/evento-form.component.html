@@ -1,0 +1,98 @@
+<div class="form-container">
+    <h1>{{ isEditMode ? 'Editar Evento' : 'Novo Evento' }}</h1>
+
+    <form [formGroup]="eventoForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label for="nomeEvento">Nome do Evento</label>
+                <input id="nomeEvento" type="text" formControlName="nomeEvento" placeholder="Ex: Workshop Angular">
+                <div class="error"
+                    *ngIf="eventoForm.get('nomeEvento')?.touched && eventoForm.get('nomeEvento')?.invalid">
+                    O nome é obrigatório (mínimo 3 caracteres).
+                </div>
+            </div>
+
+            <div class="form-group full-width checkbox-group">
+                <input id="isDiaTodoEvento" type="checkbox" formControlName="isDiaTodoEvento">
+                <label for="isDiaTodoEvento" class="checkbox-label">Evento de Dia Todo (08:00 - 18:00)</label>
+            </div>
+
+            <div class="form-group">
+                <label>Data de Início</label>
+                <div class="date-hour-row">
+                    <input type="date" formControlName="dataInicioDate">
+                    <select formControlName="horaInicio">
+                        @for (hora of horasDisponiveis; track hora) {
+                        <option [value]="hora">{{ hora }}:00</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Data de Término</label>
+                <div class="date-hour-row">
+                    <input type="date" formControlName="dataFimDate">
+                    <select formControlName="horaFim">
+                        @for (hora of horasDisponiveis; track hora) {
+                        <option [value]="hora">{{ hora }}:00</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group full-width" *ngIf="eventoForm.errors">
+                <div class="error-box" *ngIf="eventoForm.errors['periodoInvalido']">
+                    A data de término deve ser posterior à data de início.
+                </div>
+                <div class="error-box" *ngIf="eventoForm.errors['limiteDoisMeses']">
+                    Os agendamentos podem ser realizados para no máximo os próximos dois meses.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="quantidadeMaximaParticipantesEvento">Capacidade Máxima</label>
+                <input id="quantidadeMaximaParticipantesEvento" type="number"
+                    formControlName="quantidadeMaximaParticipantesEvento">
+                <div class="error"
+                    *ngIf="eventoForm.get('quantidadeMaximaParticipantesEvento')?.touched && eventoForm.get('quantidadeMaximaParticipantesEvento')?.invalid">
+                    A capacidade deve ser maior que zero.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="codigoTipoModalidadeEvento">Modalidade</label>
+                <select id="codigoTipoModalidadeEvento" formControlName="codigoTipoModalidadeEvento">
+                    <option [value]="1">Presencial</option>
+                    <option [value]="2">Online</option>
+                    <option [value]="3">Híbrido</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="codigoTipoEstadoEvento">Estado</label>
+                <select id="codigoTipoEstadoEvento" formControlName="codigoTipoEstadoEvento">
+                    <option [value]="1">Rascunho</option>
+                    <option [value]="2">Publicado</option>
+                    <option [value]="4">Cancelado</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="codigoTipoEvento">Categoria</label>
+                <select id="codigoTipoEvento" formControlName="codigoTipoEvento">
+                    <option [value]="1">Workshop</option>
+                    <option [value]="2">Webinar</option>
+                    <option [value]="3">Meetup</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn-secondary" routerLink="/eventos">Cancelar</button>
+            <button type="submit" class="btn-primary" [disabled]="eventoForm.invalid">
+                {{ isEditMode ? 'Salvar Alterações' : 'Cadastrar Evento' }}
+            </button>
+        </div>
+    </form>
+</div>
